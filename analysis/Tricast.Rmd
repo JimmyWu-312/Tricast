@@ -95,7 +95,7 @@ From the table above, we can observe the following:
 With the basic understanding of how different predictors are related to our target variable *SalePrice*, we now attempt to fit a linear model.
 
 ## Fit a Linear Model
-We will first be clearning the dataset and leaving only the interested variables, then proceed to fit a linear model using the *lm_model* function.
+We will first be clearning the dataset and leaving only the interested variables, then proceed to fit a linear model using the *lm_model* function. Because the seven predictors were chosen by their correlation with *SalePrice*, we repeat that screen on the training rows alone and confirm that it selects the same seven predictors, so the test set plays no part in choosing them.
 ```{r, cache=TRUE}
 # Here, we pull out the variables of interest
 vars <- c("SalePrice",
@@ -114,6 +114,15 @@ train_data  <- dat[train_index, ]
 
 # The remaining 20% of the SalePrice data could be used for performance checking
 test_data   <- dat[-train_index, ]
+
+# Repeat the predictor screen on the training rows only, so the test set
+# plays no part in choosing predictors: rank every numeric variable by its
+# correlation with SalePrice in the training set and keep the top seven
+train_rows  <- housing[as.integer(rownames(train_data)), ]
+cor_train   <- cor(train_rows[, numeric_vars], use = "pairwise.complete.obs")[, "SalePrice"]
+cor_train   <- sort(cor_train[names(cor_train) != "SalePrice"], decreasing = TRUE)
+screen_vars <- names(cor_train)[seq_len(length(vars) - 1)]
+stopifnot(setequal(screen_vars, vars[-1]))
 
 lm_model <- lm(SalePrice ~ Overall.Qual + Gr.Liv.Area + Garage.Cars +
                  Garage.Area + Total.Bsmt.SF + X1st.Flr.SF + Year.Built,

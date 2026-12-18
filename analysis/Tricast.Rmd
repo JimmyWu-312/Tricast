@@ -438,7 +438,7 @@ ridge_results <- data.frame(
 )
 
 names(ridge_results) <- c("Model", "Lambda_Min", "Lambda_1se", "RMSE", "MAE", "R2")
-kable(ridge_results)
+kable(ridge_results, caption = "Ridge regression performance on the test set (log scale)")
 ```
 The Ridge regression model selected a penalty parameter $\lambda_{min} \approx$ `r ridge_results$Lambda_Min` and $\lambda_{1se} \approx$ `r ridge_results$Lambda_1se`. The RMSE is approximately `r ridge_results$RMSE`, indicating the average squared prediction error is moderate when scaled. The MAE is `r ridge_results$MAE`, meaning the average absolute error is slightly above 0.12 in the response scale. The $R^2$ is approximately `r ridge_results$R2`, so the Ridge model explains about 82.26\% of the variation in house prices. This suggests strong predictive performance while keeping most predictors in the model.
 
@@ -475,7 +475,7 @@ lasso_results <- data.frame(
 )
 
 names(lasso_results) <- c("Model", "Lambda_Min", "Lambda_1se", "RMSE", "MAE", "R2")
-kable(lasso_results)
+kable(lasso_results, caption = "Lasso regression performance on the test set (log scale)")
 ```
 The Lasso regression model selected a penalty parameter $\lambda_{min} \approx$ `r lasso_results$Lambda_Min` and $\lambda_{1se} \approx$ `r lasso_results$Lambda_1se`. The RMSE is approximately `r lasso_results$RMSE` and the MAE is approximately `r lasso_results$MAE`, very similar to Ridge regression. The $R^2$ is `r lasso_results$R2`, meaning the model explains about 82.35\% of the variation. 
 
@@ -764,7 +764,7 @@ xgb_results <- data.frame(
 )
 
 names(xgb_results) <- c("Model", "RMSE", "MAE", "R2")
-kable(xgb_results)
+kable(xgb_results, caption = "XGBoost performance on the test set")
 ```
 The XGBoost performance table provides an overview for the model's prediction ability.
 
@@ -850,7 +850,7 @@ model_compare <- data.frame(
 )
 
 kable(
-  model_compare,
+  model_compare %>% mutate(across(c(RMSE, MAE), ~ formatC(.x, format = "fg", digits = 4, big.mark = ","))),
   caption = "Comparison of model performance on the test set (RMSE, MAE, R-squared)"
 )
 ```
